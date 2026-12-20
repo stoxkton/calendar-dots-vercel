@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#eeeeec" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111110" />
@@ -27,11 +27,27 @@
       --line:#262625; --btn:#f2f2ef; --btn-ink:#141413;
     }
   }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%}
+  *{
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+    -webkit-touch-callout:none;
+    -webkit-user-select:none;user-select:none;
+    touch-action:pan-x pan-y; /* scroll only — no pinch or double-tap zoom */
+  }
+  ::selection{background:transparent}
+  button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
+  html,body{
+    height:100%;
+    scrollbar-width:none;        /* Firefox */
+    -ms-overflow-style:none;     /* old Edge/IE */
+  }
+  html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{
+    display:none;width:0;height:0;background:transparent;
+  }
   body{
     margin:0;background:var(--bg);color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
+    overscroll-behavior-y:none;
   }
   main{
     min-height:100dvh;display:flex;flex-direction:column;
@@ -54,7 +70,6 @@
     width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer;
     font-size:26px;line-height:1;padding:0;border-radius:50%;
   }
-  .nav button:active{background:var(--line)}
   .dow,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(6px,2.2vw,12px)}
   .dow{margin:6px 0 10px}
   .dow span{text-align:center;font-size:12px;font-weight:600;color:var(--muted)}
@@ -386,6 +401,17 @@
     viewYear = today.getFullYear(); viewMonth = today.getMonth();
     render(); renderNext();
   });
+
+  /* No zooming: block iOS pinch gestures (Safari ignores user-scalable=no
+     in a tab) and trackpad ctrl-wheel zoom. Normal one-finger scroll and
+     taps are untouched. */
+  ["gesturestart","gesturechange","gestureend"].forEach(function(type){
+    document.addEventListener(type, function(e){ e.preventDefault(); }, { passive: false });
+  });
+  document.addEventListener("wheel", function(e){
+    if (e.ctrlKey) e.preventDefault();
+  }, { passive: false });
+  document.addEventListener("dblclick", function(e){ e.preventDefault(); });
 
   render();
   renderNext();
