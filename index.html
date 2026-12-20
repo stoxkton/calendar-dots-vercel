@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eeeeec" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111110" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Dots" />
+<link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiI2VlZWVlYyIsImRlc2NyaXB0aW9uIjoiVGhlIG1vbnRoIGFzIGRvdHMg4oCUIHBhc3QgZGF5cyByZWQsIHRvZGF5IG9yYW5nZS4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImljb25zIjpbeyJwdXJwb3NlIjoiYW55Iiwic2l6ZXMiOiIxOTJ4MTkyIiwic3JjIjoiaWNvbi0xOTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9LHsicHVycG9zZSI6ImFueSIsInNpemVzIjoiNTEyeDUxMiIsInNyYyI6Imljb24tNTEyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifV0sIm5hbWUiOiJDYWxlbmRhciBEb3RzIiwib3JpZW50YXRpb24iOiJwb3J0cmFpdCIsInNjb3BlIjoiLi4vIiwic2hvcnRfbmFtZSI6IkRvdHMiLCJzdGFydF91cmwiOiIuLi9pbmRleC5odG1sIiwidGhlbWVfY29sb3IiOiIjZWVlZWVjIn0=" />
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFI0lEQVR4nO2dQY7TQBBFPYgLILHgAiMuwIq7seJurLgAmguwQMMV2I3QhB/iql/lcue97ShVP53nshN53A/Pz782gH/x5ugAMBfkAAlygAQ5QIIcIEEOkCAHSJADJMgBEuQACXKABDlAghwgQQ6QIAdI3pZW//n5k/rTh2/fS1vfjgo5P+FWHPKh4mafK2/mkkM+g10JtzOErEholmPvor/QtvrhhNsZQnoTOq85MuueeW1bl/khvQk9k8OYqejo9K7a/JCWhIbJ4V33iqPTXnN+SEu1rBx3skzVZWcuY0qOunOwq3LpVcL8kMnK/AgGkrgc1Zfu+foNXy7mh8zUD8pxb1/qihoNX0ZOKyCJyNF2UIZ7dSYMt5u/jEwOkCAHSHbL0TyxAx37Ewaazl/GjckBV0AOkCAHSJADJMgBEuQACXKABDlAsluO/pv093Y85N8I5ocMdGRygAQ5QBKRo3Mkxno1D+35IWO9mBwgCcrRY32mS9txOT9kuEt8clS/sXz9hqWfHzJTn9MKSFJy1Fnvqlx6XM4PmaycnRwVb8xbs2jp54fM1zScVu5hmaoL2mtaqjkf3pK8L7Lh+jF/5+b8kMaEzgvShb/UWV7e0MWbkGeC3cT8kCd4JtgreJqghaWeJghrwI9gIEEOkCAHSJADJMgBEuQACXKABDlAghwgQQ6QIAdIkAMkyAES5AAJu0Oe4H6Od1/eqz/9/lp4x8Wd3gm27Ql5VMIrTlxSYQm7Q+6gLeQuLf7Gqwi7Q/a9/EbCZiRfe8m97A65+ULWJTR+tJYRYpDDfjzZV7/iiLeH9B70m8MPdoccUdZuhqXm4rtDnoIKMyyVF/8R7BRbh46F3SEPblE3NvL12R0yS6ZRtRnJLoufViDDmrtDnoKesZHptebkOMXWofNZUw6wgBwgYetQD3ubdl5whDsyOUCCHCBBDpAgB0iQAyTIARLkAAm7Q3rY27T0/01cHZkcIEEOkKwpxyl2h5zPmluHnoLOy45YrzUnB1hg69AsmUY9wyPcha1DD25R7Uem/uKnlVPsDjmWxbcOPQV1wyNZma1DR5St8CNfk0cw7IZHMESYs+el4hRbhyYVMQ4htg7te/mNZD5d7+mJB8b9Hx4YVwKPmrSw1KMmYQ0W/xEMMiAHSJADJMgBEuQACXKABDlAghwgQQ6QIAdIkAMkyAES5AAJcoCkduvQp6cf6k+Pjx9LW9+OCjk/4VYcsuR+jitv5pJDPoNdCbczhKxIaJZj76K/0Lb64YTbGUJ6EzqvOTLrnnltW5f5Ib0JPZPDmKno6PSu2vyQloSGyeFd94qj015zfkhLtawcd7JM1WVnLmNKjrpzsKty6VXC/JDJyvwIBpK4HNWX7vn6DV8u5ofM1A/KcW9f6ooaDV9GTisgicjRdlCGe3UmDLebv4xMDpAgB0h2y9E8sQMd+xMGms5fxo3JAVdADpAgB0iQAyTIARLkAAlygAQ5QLJbjv6b9Pd2POTfCOaHDHRkcoAEOUASkaNzJMZ6NQ/t+SFjvZgcIAnK0WN9pkvbcTk/ZLhLfHJUv7F8/Yalnx8yU5/TCkhSctRZ76pcelzOD5msnJ0cFW/MW7No6eeHzNc0nFbuYZmqC9prWqo5H96SvC+y4foxf+fm/JDGhM4L0oW/1Fle3tDFm5Bngt3E/JAneCbYK3iaoIWlniYIa8CPYCBBDpAgB0iQAyTIARLkAAlygAQ5QIIcIEEOkCAHSJADJMgBEuQACXKA5A94p7E1HLRCwwAAAABJRU5ErkJggg==" />
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAFCklEQVR4nO2dTW4TURAGE5QLILHgAhEXYMXdWHE3VlwA5QIsULgCGy8sEUu46+t+fp6qZST315Op1/Oj8fjx9fX3g0iVd6sbkL1RIEEokCAUSBAKJAgFEoQCCUKBBKFAglAgQSiQIBRIEAokCAUShAIJQoEE8TQT8+vL5zf//vH7j5kGrsJu/5/HvicSL23YJdbuHrut0SLQtZt3zvyOsVtC/hyIbCH/+HCc3SYnULa/7sVttxFiEyhud+vitttUqYxATf8+y95+2YBAh118A8Vvv1sq0MBZZDDCbuMR3okWBBJo7CI2EmS3HUF1gbwF0he3UbcewgRRFGh4icBQu+0LdQIJQoEEoUCCqAi05CBdjrbb1mgnkCAUSBAKJAgFEoQCCUKBBKFAgqgItPArUYVou22NdgIJQoEEoUCCKAq05FBdDrXbvlAnkCDqAg0vFBhnt01xaAKNbWckyG47gjyECYIKNLBQghF2G48ITKDW7YwXt9ts8cwhrGk7LXv7ZWPnQAdcfK0FW4sHC+bfkcgfC5+8iLVbSP4q7Di3QPjHh+M6uvU1vyfstkajQOf46u4+7vZF43IEvBMtCAUShAIJQoEEoUCCUCBBKJAgFEgQCiQIBRKEAglCgQShQIJQIEEokCCeZmJ8RKuP918/vPn3P98mnvTykdYTe3V7SZpL9MnUIhD58sD8jtmr22vVOadDo/w50HF+rI9//FqIPfzjb5KcQNn/Zvfi3qvb7L4PjqLYBDrgT6a3FjwnPjmCBTMCNf37LPvQc9wJlg0I5KjoK95kT7A4FWjgLDIYsVe3rfakIrwTLQgk0NhFbCRor24Hxk8kqC6QN2z64sbs4XEewgRRFGjJjwuXQ/fqdnj8wFAnkCAUSBAKJIiKQEtOKcrRe3W75ASIRDuBBKFAglAgQSiQIBRIEAokCAUSREWghV+JKkTv1e3MtwGD0U4gQSiQIBRIEEWBlpxYlEP36nbJaVA51AkkiLpA/lhfX9zwECJxaAKN7ZVI0F7djjkEgzyECYIKNLCsgxF7dTswhHhEYAId9ifTB4q3OhQpnjmENe0Vyz60OZQqGzsHOvioaO027lCwYP4difwh9slL7r265Y/cx13MX4Ud6obNcLdw93ccDX3N74m9ur3z1/z+y16v7t6r27t90bgcAe9EC0KBBKFAglAgQSiQIBRIEAokCAUShAIJQoEEoUCCUCBBKJAgFEgQCiSIp5mYl5efb/79+fnTTANXYbf/T+MDZZc27BJrd4/d1mgR6NrNO2d+x9gtIX8ORLaQf3w4zm6TEyjbX/fittsIsQkUt7t1cdttqlRGoKZ/n2Vvv2xAoMMuvoHit98tFWjgLDIYYbfxCO9ECwIJNHYRGwmy246gukDeAumL26hbD2GCKAo0vERgqN32hTqBBKFAglAgQVQEWnKQLkfbbWu0E0gQCiQIBRKEAglCgQShQIJQIEFUBFr4lahCtN22RjuBBKFAglAgQRQFWnKoLofabV+oE0gQdYGGFwqMs9umODSBxrYzEmS3HUEewgRBBRpYKMEIu41HBCZQ63bGi9tttnjmENa0nZa9/bKxc6ADLr7Wgq3FgwXz70jkj4VPXsTaLSR/FXacWyD848NxHd36mt8TdlujUaBzfHV3H3f7onE5At6JFoQCCUKBBKFAglAgQSiQIBRIEAokCAUShAIJQoEEoUCCUCBBKJAgFEgQCiSIv/bK4b9Teg0kAAAAAElFTkSuQmCC" />
+<title>Calendar Dots</title>
+<style>
+  :root{
+    --bg:#eeeeec; --ink:#141413; --muted:#8a8a86;
+    --past:#d62820; --today:#ff6b00; --future:#c9c9c5;
+    --line:#dcdcd8; --btn:#141413; --btn-ink:#f4f4f1;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#111110; --ink:#f2f2ef; --muted:#7d7d78;
+      --past:#e8322a; --today:#ff7a1a; --future:#333331;
+      --line:#262625; --btn:#f2f2ef; --btn-ink:#141413;
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
+  }
+  main{
+    min-height:100dvh;display:flex;flex-direction:column;
+    padding:max(env(safe-area-inset-top,0px),20px) 22px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    max-width:560px;margin:0 auto;width:100%;
+  }
+  .top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+  .daynum{font-size:clamp(104px,34vw,168px);line-height:.92;font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+  .today-pill{
+    margin-top:18px;border:1.5px solid var(--ink);background:none;color:var(--ink);
+    border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:40px;
+  }
+  .today-pill[hidden]{display:none}
+  .meta{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:10px}
+  .month{font-size:clamp(24px,7vw,34px);font-weight:800;letter-spacing:.01em;text-transform:uppercase;line-height:1.05}
+  .year{font-size:clamp(20px,6vw,28px);font-weight:500;color:var(--muted);line-height:1.15}
+  .weekday{font-size:clamp(20px,6vw,28px);font-weight:600;color:var(--muted)}
+  .nav{display:flex;gap:6px;margin:20px 0 4px}
+  .nav button{
+    width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer;
+    font-size:26px;line-height:1;padding:0;border-radius:50%;
+  }
+  .nav button:active{background:var(--line)}
+  .dow,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(6px,2.2vw,12px)}
+  .dow{margin:6px 0 10px}
+  .dow span{text-align:center;font-size:12px;font-weight:600;color:var(--muted)}
+  .dow span.now{color:var(--today)}
+  .dot{
+    aspect-ratio:1;border:0;border-radius:50%;padding:0;cursor:pointer;position:relative;
+    background:var(--future);min-height:36px;
+  }
+  .dot.past{background:var(--past)}
+  .dot.today{background:var(--today)}
+  .dot.blank{background:none;border:1.5px solid var(--line);cursor:default}
+  .dot.selected{box-shadow:0 0 0 3px var(--bg),0 0 0 5.5px var(--ink)}
+  .dot:active{transform:scale(.92)}
+  .legend{display:flex;gap:20px;margin-top:18px;font-size:13px;font-weight:600;color:var(--muted)}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+  .next{margin-top:auto;padding-top:28px;border-top:1px solid var(--line)}
+  .next .label{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--today);text-transform:uppercase}
+  .next .what{font-size:22px;font-weight:700;margin-top:6px;line-height:1.25}
+  .next .when{font-size:15px;color:var(--muted);margin-top:3px;font-weight:500}
+  .open{
+    display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;
+    background:var(--btn);color:var(--btn-ink);text-decoration:none;
+    font-size:17px;font-weight:700;border-radius:999px;padding:17px 20px;min-height:56px;
+  }
+  .open:active{opacity:.82}
+  .open svg{width:20px;height:20px;flex:none}
+  @media (prefers-reduced-motion: reduce){.dot:active{transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="daynum" id="dayNum">–</div>
+    <button class="today-pill" id="todayBtn" type="button" hidden>Today</button>
+  </div>
+  <div class="meta">
+    <div>
+      <div class="month" id="monthName">—</div>
+      <div class="year" id="yearNum">—</div>
+    </div>
+    <div class="weekday" id="weekday">—</div>
+  </div>
+
+  <div class="nav">
+    <button id="prevBtn" type="button" aria-label="Previous month">‹</button>
+    <button id="nextBtn" type="button" aria-label="Next month">›</button>
+  </div>
+
+  <div class="dow" id="dow" aria-hidden="true"></div>
+  <div class="grid" id="grid" role="grid" aria-label="Days of the month"></div>
+
+  <div class="legend">
+    <span><i style="background:var(--past)"></i>Done</span>
+    <span><i style="background:var(--today)"></i>Today</span>
+    <span><i style="background:var(--future)"></i>Coming</span>
+  </div>
+
+  <section class="next" aria-live="polite">
+    <div class="label">Next up</div>
+    <div class="what" id="nextWhat">Nothing coming up</div>
+    <div class="when" id="nextWhen"></div>
+  </section>
+
+  <a class="open" id="openCal" href="calshow:">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+    Open Apple Calendar
+  </a>
+</main>
+
+<script>
+  /* Baked-in events — replace this list to update "Next up".
+     Example: { title: "Soccer practice", start: "2026-12-22T16:30:00" } */
+  var CALENDAR_EVENTS = [{"title": "Last Week of Advent", "date": "2026-12-20", "allDay": true, "cal": "Family"}, {"title": "Ward Christmas Program", "date": "2026-12-20", "start": "09:00", "end": "10:00", "cal": "Family"}, {"title": "Ward Youth Council (Stockton & Roi)", "date": "2026-12-20", "start": "11:30", "end": "12:30", "cal": "Family"}, {"title": "Yuzon Adult Christmas Party", "date": "2026-12-20", "start": "18:00", "end": "20:00", "cal": "Family"}, {"title": "Christmas Break (no school)", "date": "2026-12-21", "allDay": true, "cal": "Family"}, {"title": "P-Day!!! 🥹🤗😍", "date": "2026-12-21", "allDay": true, "cal": "Family"}, {"title": "Crazy Christmas Dinner w/Whites", "date": "2026-12-21", "start": "17:30", "end": "20:30", "cal": "Family"}, {"title": "Family Night with Hamblins", "date": "2026-12-21", "start": "19:00", "end": "20:00", "cal": "Family"}, {"title": "Elf Party (Roi)", "date": "2026-12-22", "start": "17:00", "end": "18:00", "cal": "Family"}, {"title": "Phil Subs in Temple for Bro LuBean", "date": "2026-12-22", "start": "17:30", "end": "22:00", "cal": "Family"}, {"title": "Pickleball w/Whites", "date": "2026-12-23", "start": "09:15", "end": "11:15", "cal": "Family"}, {"title": "YW Activity", "date": "2026-12-23", "start": "18:45", "end": "19:45", "cal": "Family"}, {"title": "Christmas Eve", "date": "2026-12-24", "allDay": true, "cal": "US Holidays"}, {"title": "Christmas Eve", "date": "2026-12-24", "allDay": true, "cal": "Holidays in United States"}, {"title": "Christmas Day", "date": "2026-12-25", "allDay": true, "cal": "US Holidays"}, {"title": "Christmas Day", "date": "2026-12-25", "allDay": true, "cal": "Holidays in United States"}, {"title": "Kwanzaa", "date": "2026-12-26", "allDay": true, "cal": "US Holidays"}, {"title": "Sealing Work", "date": "2026-12-26", "start": "09:00", "end": "11:00", "cal": "Family"}, {"title": "I Teach", "date": "2026-12-27", "allDay": true, "cal": "Family"}, {"title": "Stake Council Meeting (Phil)", "date": "2026-12-27", "start": "07:00", "end": "08:00", "cal": "Family"}, {"title": "YW Presidency Meeting", "date": "2026-12-27", "start": "11:10", "end": "12:10", "cal": "Family"}, {"title": "P-Day!!! 🥹🤗😍", "date": "2026-12-28", "allDay": true, "cal": "Family"}, {"title": "Game Night with Whites", "date": "2026-12-28", "start": "19:00", "end": "20:00", "cal": "Family"}, {"title": "Watch Hall Children", "date": "2026-12-29", "start": "18:30", "end": "20:30", "cal": "Family"}, {"title": "Pickleball w/Whites", "date": "2026-12-30", "start": "09:15", "end": "11:15", "cal": "Family"}, {"title": "YW Activity", "date": "2026-12-30", "start": "18:45", "end": "19:45", "cal": "Family"}, {"title": "New Year’s Eve", "date": "2026-12-31", "allDay": true, "cal": "US Holidays"}, {"title": "New Year's Eve", "date": "2026-12-31", "allDay": true, "cal": "Holidays in United States"}, {"title": "New Year’s Day", "date": "2027-01-01", "allDay": true, "cal": "US Holidays"}, {"title": "New Year's Day", "date": "2027-01-01", "allDay": true, "cal": "Holidays in United States"}, {"title": "Work at Temple", "date": "2027-01-01", "start": "03:30", "end": "08:30", "cal": "Family"}, {"title": "Temple Sealings w/ Draneys & Basses", "date": "2027-01-01", "start": "21:00", "end": "22:00", "cal": "Family"}, {"title": "Sealing Work", "date": "2027-01-02", "start": "09:00", "end": "11:00", "cal": "Family"}, {"title": "Prepare for Fast Sunday", "date": "2027-01-02", "start": "17:00", "end": "18:00", "cal": "Family"}, {"title": "Family Hockey", "date": "2027-01-02", "start": "18:30", "end": "21:30", "cal": "Family"}, {"title": "Fast Sunday", "date": "2027-01-03", "allDay": true, "cal": "Family"}, {"title": "Stake Bishopric Meeting (Phil)", "date": "2027-01-03", "start": "07:00", "end": "09:30", "cal": "Family"}, {"title": "No School (Maeser & Gil)", "date": "2027-01-04", "allDay": true, "cal": "Family"}, {"title": "P-Day!!! 🥹🤗😍", "date": "2027-01-04", "allDay": true, "cal": "Family"}, {"title": "Winterim/MSI (9 am-2 pm)", "date": "2027-01-05", "allDay": true, "cal": "Family"}, {"title": "Pickleball w/Whites", "date": "2027-01-06", "start": "09:15", "end": "11:15", "cal": "Family"}, {"title": "YW Activity", "date": "2027-01-06", "start": "18:45", "end": "19:45", "cal": "Family"}, {"title": "Work at Temple", "date": "2027-01-07", "start": "08:50", "end": "14:20", "cal": "Family"}, {"title": "LOL Conf Club", "date": "2027-01-07", "start": "11:00", "end": "12:30", "cal": "Family"}, {"title": "Conference Book Club B", "date": "2027-01-07", "start": "19:00", "end": "20:30", "cal": "Family"}, {"title": "Work at Temple", "date": "2027-01-08", "start": "03:30", "end": "08:30", "cal": "Family"}, {"title": "Pay Discover Card", "date": "2027-01-08", "start": "10:00", "end": "11:00", "cal": "Family"}, {"title": "Take Quilt Block In", "date": "2027-01-08", "start": "17:00", "end": "18:00", "cal": "Family"}, {"title": "Sealing Work", "date": "2027-01-09", "start": "09:00", "end": "11:00", "cal": "Family"}, {"title": "High Council Meeting (Phil)", "date": "2027-01-10", "start": "07:00", "end": "08:00", "cal": "Family"}, {"title": "P-Day!!! 🥹🤗😍", "date": "2027-01-11", "allDay": true, "cal": "Family"}, {"title": "Automatic Payment of Citi Bill", "date": "2027-01-12", "allDay": true, "cal": "Family"}, {"title": "Pickleball w/Whites", "date": "2027-01-13", "start": "09:15", "end": "11:15", "cal": "Family"}, {"title": "YW Activity", "date": "2027-01-13", "start": "18:45", "end": "19:45", "cal": "Family"}, {"title": "Work at Temple", "date": "2027-01-14", "start": "08:50", "end": "14:20", "cal": "Family"}, {"title": "Work at Temple", "date": "2027-01-15", "start": "03:30", "end": "08:30", "cal": "Family"}, {"title": "Pay Chase Card", "date": "2027-01-15", "start": "10:00", "end": "11:00", "cal": "Family"}, {"title": "Sealing Off", "date": "2027-01-16", "allDay": true, "cal": "Family"}, {"title": "Ward Youth Council (Stockton & Roi)", "date": "2027-01-17", "start": "11:30", "end": "12:30", "cal": "Family"}, {"title": "Martin Luther King Jr. Day", "date": "2027-01-18", "allDay": true, "cal": "US Holidays"}, {"title": "P-Day!!! 🥹🤗😍", "date": "2027-01-18", "allDay": true, "cal": "Family"}, {"title": "No School", "date": "2027-01-18", "allDay": true, "cal": "Family"}, {"title": "Martin Luther King Jr. Day", "date": "2027-01-18", "allDay": true, "cal": "Holidays in United States"}, {"title": "Family Night with Hamblins", "date": "2027-01-18", "start": "19:00", "end": "20:00", "cal": "Family"}, {"title": "Winterim/MSI (9 am-2 pm)", "date": "2027-01-19", "allDay": true, "cal": "Family"}, {"title": "Pickleball w/Whites", "date": "2027-01-20", "start": "09:15", "end": "11:15", "cal": "Family"}, {"title": "YW Activity", "date": "2027-01-20", "start": "18:45", "end": "19:45", "cal": "Family"}, {"title": "Work at Temple", "date": "2027-01-21", "start": "08:50", "end": "14:20", "cal": "Family"}, {"title": "Work at Temple", "date": "2027-01-22", "start": "03:30", "end": "08:30", "cal": "Family"}, {"title": "Winterfest", "date": "2027-01-22", "start": "16:30", "end": "19:00", "cal": "Family"}, {"title": "Sealing Work", "date": "2027-01-23", "start": "09:00", "end": "11:00", "cal": "Family"}, {"title": "Stake Council Meeting (Phil)", "date": "2027-01-24", "start": "07:00", "end": "08:00", "cal": "Family"}, {"title": "YW Presidency Meeting", "date": "2027-01-24", "start": "11:10", "end": "12:10", "cal": "Family"}, {"title": "P-Day!!! 🥹🤗😍", "date": "2027-01-25", "allDay": true, "cal": "Family"}, {"title": "No School (Maeser)", "date": "2027-01-25", "allDay": true, "cal": "Family"}, {"title": "Game Night with Whites", "date": "2027-01-25", "start": "19:00", "end": "20:00", "cal": "Family"}, {"title": "Pickleball w/Whites", "date": "2027-01-27", "start": "09:15", "end": "11:15", "cal": "Family"}, {"title": "YW Activity", "date": "2027-01-27", "start": "18:45", "end": "19:45", "cal": "Family"}, {"title": "Work at Temple", "date": "2027-01-28", "start": "08:50", "end": "14:20", "cal": "Family"}, {"title": "Free Dress Day", "date": "2027-01-29", "allDay": true, "cal": "Family"}, {"title": "Work at Temple", "date": "2027-01-29", "start": "03:30", "end": "08:30", "cal": "Family"}, {"title": "Sealing Work", "date": "2027-01-30", "start": "09:00", "end": "11:00", "cal": "Family"}, {"title": "P-Day!!! 🥹🤗😍", "date": "2027-02-01", "allDay": true, "cal": "Family"}, {"title": "Groundhog Day", "date": "2027-02-02", "allDay": true, "cal": "US Holidays"}, {"title": "Pickleball w/Whites", "date": "2027-02-03", "start": "09:15", "end": "11:15", "cal": "Family"}, {"title": "YW Activity", "date": "2027-02-03", "start": "18:45", "end": "19:45", "cal": "Family"}, {"title": "Work at Temple", "date": "2027-02-04", "start": "08:50", "end": "14:20", "cal": "Family"}, {"title": "LOL Conf Club", "date": "2027-02-04", "start": "11:00", "end": "12:30", "cal": "Family"}, {"title": "Conference Book Club B", "date": "2027-02-04", "start": "19:00", "end": "20:30", "cal": "Family"}, {"title": "Work at Temple", "date": "2027-02-05", "start": "03:30", "end": "08:30", "cal": "Family"}, {"title": "Temple Sealings w/ Draneys & Basses", "date": "2027-02-05", "start": "21:00", "end": "22:00", "cal": "Family"}, {"title": "Sealing Work", "date": "2027-02-06", "start": "09:00", "end": "11:00", "cal": "Family"}, {"title": "Prepare for Fast Sunday", "date": "2027-02-06", "start": "17:00", "end": "18:00", "cal": "Family"}, {"title": "First Night of Ramadan", "date": "2027-02-07", "allDay": true, "cal": "US Holidays"}, {"title": "Lunar New Year", "date": "2027-02-07", "allDay": true, "cal": "US Holidays"}, {"title": "Fast Sunday", "date": "2027-02-07", "allDay": true, "cal": "Family"}, {"title": "P-Day!!! 🥹🤗😍", "date": "2027-02-08", "allDay": true, "cal": "Family"}, {"title": "Pay Discover Card", "date": "2027-02-08", "start": "10:00", "end": "11:00", "cal": "Family"}, {"title": "Ash Wednesday", "date": "2027-02-10", "allDay": true, "cal": "US Holidays"}, {"title": "Maddie Stanley Birthday", "date": "2027-02-10", "allDay": true, "cal": "Family"}];
+
+  var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var DOW_FULL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var DOW_SHORT = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+
+  function startOfDay(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  var today = startOfDay(new Date());
+  var selected = new Date(today);
+  var viewYear = today.getFullYear(), viewMonth = today.getMonth();
+
+  var el = function(id){ return document.getElementById(id); };
+
+  function calshowHref(d){
+    /* calshow: takes seconds since 2001-01-01 (Apple's reference date). */
+    var secs = Math.floor((d.getTime() - Date.UTC(2001,0,1)) / 1000);
+    return "calshow:" + secs;
+  }
+
+  function render(){
+    el("dayNum").textContent = selected.getDate();
+    el("monthName").textContent = MONTHS[selected.getMonth()];
+    el("yearNum").textContent = selected.getFullYear();
+    el("weekday").textContent = DOW_FULL[selected.getDay()].slice(0,3);
+    el("todayBtn").hidden = (selected.getTime() === today.getTime() && viewYear === today.getFullYear() && viewMonth === today.getMonth());
+    el("openCal").href = calshowHref(selected);
+
+    /* Weekday header, Monday first; today's column lights up orange. */
+    var dow = el("dow"); dow.innerHTML = "";
+    var todayCol = (today.getDay() + 6) % 7;
+    var inThisMonth = viewYear === today.getFullYear() && viewMonth === today.getMonth();
+    DOW_SHORT.forEach(function(name, i){
+      var s = document.createElement("span");
+      s.textContent = name.charAt(0);
+      if (inThisMonth && i === todayCol) s.className = "now";
+      dow.appendChild(s);
+    });
+
+    var grid = el("grid"); grid.innerHTML = "";
+    var first = new Date(viewYear, viewMonth, 1);
+    var lead = (first.getDay() + 6) % 7;               /* blanks before the 1st */
+    var daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    var cells = Math.ceil((lead + daysInMonth) / 7) * 7;
+
+    for (var i = 0; i < cells; i++){
+      var day = i - lead + 1;
+      var b = document.createElement("button");
+      b.type = "button";
+      if (day < 1 || day > daysInMonth){
+        b.className = "dot blank";
+        b.disabled = true;
+        b.setAttribute("aria-hidden", "true");
+        b.tabIndex = -1;
+      } else {
+        var date = new Date(viewYear, viewMonth, day);
+        var cls = "dot " + (date < today ? "past" : date > today ? "future" : "today");
+        if (date.getTime() === selected.getTime()) cls += " selected";
+        b.className = cls;
+        b.setAttribute("aria-label", DOW_FULL[date.getDay()] + ", " + MONTHS[viewMonth] + " " + day +
+          (date < today ? " (past)" : date > today ? "" : " (today)"));
+        (function(d){
+          b.addEventListener("click", function(){ selected = d; render(); });
+        })(date);
+      }
+      grid.appendChild(b);
+    }
+  }
+
+  function renderNext(){
+    var now = new Date();
+    var upcoming = CALENDAR_EVENTS
+      .map(function(e){ return { title: e.title, start: new Date(e.start) }; })
+      .filter(function(e){ return !isNaN(e.start) && e.start >= now; })
+      .sort(function(a,b){ return a.start - b.start; });
+    if (!upcoming.length){
+      el("nextWhat").textContent = "Nothing coming up";
+      el("nextWhen").textContent = "";
+      return;
+    }
+    var e = upcoming[0];
+    el("nextWhat").textContent = e.title;
+    var sameDay = startOfDay(e.start).getTime() === today.getTime();
+    var tomorrow = startOfDay(e.start).getTime() === today.getTime() + 86400000;
+    var dayLabel = sameDay ? "Today" : tomorrow ? "Tomorrow" :
+      DOW_FULL[e.start.getDay()].slice(0,3) + ", " + MONTHS[e.start.getMonth()].slice(0,3) + " " + e.start.getDate();
+    var time = e.start.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    el("nextWhen").textContent = dayLabel + " · " + time;
+  }
+
+  el("prevBtn").addEventListener("click", function(){
+    viewMonth--; if (viewMonth < 0){ viewMonth = 11; viewYear--; }
+    selected = new Date(viewYear, viewMonth, Math.min(selected.getDate(), new Date(viewYear, viewMonth+1, 0).getDate()));
+    render();
+  });
+  el("nextBtn").addEventListener("click", function(){
+    viewMonth++; if (viewMonth > 11){ viewMonth = 0; viewYear++; }
+    selected = new Date(viewYear, viewMonth, Math.min(selected.getDate(), new Date(viewYear, viewMonth+1, 0).getDate()));
+    render();
+  });
+  el("todayBtn").addEventListener("click", function(){
+    today = startOfDay(new Date());
+    selected = new Date(today);
+    viewYear = today.getFullYear(); viewMonth = today.getMonth();
+    render(); renderNext();
+  });
+
+  render();
+  renderNext();
+
+  /* Roll over at midnight if the app stays open. */
+  setInterval(function(){
+    var t = startOfDay(new Date());
+    if (t.getTime() !== today.getTime()){
+      var wasOnToday = selected.getTime() === today.getTime();
+      today = t;
+      if (wasOnToday){ selected = new Date(today); viewYear = today.getFullYear(); viewMonth = today.getMonth(); }
+      render(); renderNext();
+    }
+  }, 30000);
+</script>
+</body>
+</html>
